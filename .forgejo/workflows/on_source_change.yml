@@ -19,7 +19,7 @@ env:
 jobs:
   static-analysis:
     name: "Static Analysis"
-    uses: webgrip/workflows/.forgejo/workflows/node-application-static-analysis.yml@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+    uses: webgrip/workflows/.forgejo/workflows/node-application-static-analysis.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
     with:
       node-version: "24"
       package-manager: pnpm
@@ -31,7 +31,7 @@ jobs:
 
   tests-and-build:
     name: "Tests & Build"
-    uses: webgrip/workflows/.forgejo/workflows/node-application-tests.yml@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+    uses: webgrip/workflows/.forgejo/workflows/node-application-tests.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
     with:
       node-version: "24"
       package-manager: pnpm
@@ -69,17 +69,17 @@ jobs:
 
   lighthouse:
     name: "Lighthouse Budgets"
-    uses: webgrip/workflows/.forgejo/workflows/lighthouse-budgets.yml@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+    uses: webgrip/workflows/.forgejo/workflows/lighthouse-budgets.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
 
   accessibility:
     name: "Accessibility (axe-core)"
-    uses: webgrip/workflows/.forgejo/workflows/axe-scan.yml@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+    uses: webgrip/workflows/.forgejo/workflows/axe-scan.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
 
   deploy-preview:
     name: "Deploy Preview (feature branches)"
     needs:
       - tests-and-build
-    uses: webgrip/workflows/.forgejo/workflows/cloudflare-deploy.yml@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+    uses: webgrip/workflows/.forgejo/workflows/cloudflare-deploy.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
     with:
       environment: preview
       production-refs: refs/heads/main refs/heads/development
@@ -107,7 +107,7 @@ jobs:
       pull-requests: write
       statuses: write
     steps:
-      - uses: https://forgejo.webgrip.dev/webgrip/workflows/.forgejo/composite-actions/semantic-release@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+      - uses: https://forgejo.webgrip.dev/webgrip/workflows/.forgejo/composite-actions/semantic-release@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
         with:
           token: ${{ secrets.WEBGRIP_CI_TOKEN }}
           install-dependencies: "false"

@@ -33,13 +33,13 @@ jobs:
 
   generate-documentation:
     name: "Generate"
-    uses: webgrip/workflows/.forgejo/workflows/techdocs-generate.yml@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+    uses: webgrip/workflows/.forgejo/workflows/techdocs-generate.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
     with:
       source-dir: ${{ github.event.inputs.source-dir || '.' }}
 
   deploy-docs-site:
     name: "Deploy (docs site / Garage web)"
-    uses: webgrip/workflows/.forgejo/workflows/techdocs-deploy-docs-site.yml@5c13ecaa24f83506eae6ec210996db69c39b1494 # v4.5.1
+    uses: webgrip/workflows/.forgejo/workflows/techdocs-deploy-docs-site.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
     needs: generate-documentation
     runs-on: docker
     if: github.ref == 'refs/heads/main'

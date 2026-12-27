@@ -11,7 +11,7 @@ permissions:
 jobs:
   drift:
     name: "Mail Auth Drift"
-    uses: webgrip/workflows/.forgejo/workflows/node-application-tests.yml@93ff38f11f2da0b33d2a4079fbbfd1b3cfe5399f # v2.9.6
+    uses: webgrip/workflows/.forgejo/workflows/node-application-tests.yml@ea744d333871774b4edbc002e039b09959759e63 # v4.5.0
     with:
       node-version: "24"
       package-manager: pnpm

@@ -15,9 +15,10 @@ docs/brand/templates/release.js
 # what gets pasted into meetup.com, so reformatting them changes published copy.
 docs/brand/copy/*.html
 
-# Written by APM from .apm/ and apm.lock.yaml (agent-standards); agentstd check
+# Written by APM from .apm/ and apm.lock.yaml (agent-instructions); agentstd check
 # fails when they differ from a fresh compile, so prettier must not rewrite them.
 AGENTS.md
+.coderabbit.yaml
 **/AGENTS.md
 apm.lock.yaml
 apm_modules/

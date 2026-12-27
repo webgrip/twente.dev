@@ -67,7 +67,7 @@ jobs:
 
   lighthouse:
     name: "Lighthouse Budgets"
-    uses: webgrip/workflows/.forgejo/workflows/lighthouse-budgets.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
+    uses: webgrip/workflows/.forgejo/workflows/lighthouse-budgets.yml@74630aa824b12cd2a4bd18eb2d3acc6a406c9010 # trial of webgrip/workflows fix/speed-floor-busy-machine
 
   accessibility:
     name: "Accessibility (axe-core)"

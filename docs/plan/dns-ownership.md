@@ -94,6 +94,14 @@ het laatste werk met de levende zone, en staat rood op verschillen die op `devel
 gerepareerd zijn. Kijk bij een rode drift eerst naar `git log origin/main..development --
 ops/dns/`, niet naar Cloudflare.
 
+## `www` verwijst door naar `twente.dev`
+
+`www.twente.dev` heeft een DNS-record en geen Worker-route, want op beide adressen dezelfde pagina's
+tonen verdubbelt elke canonieke URL. De regel `www-naar-apex` in
+[`ops/dns/dnsconfig.js`](../../ops/dns/dnsconfig.js) stuurt bezoekers met een 301 door en behoudt pad en
+query. Met `manage_single_redirects` beheert DNSControl alle redirectregels van de zone: een regel die
+iemand in het dashboard maakt, wordt bij de volgende toepassing verwijderd.
+
 ## De twee ladders
 
 Beide staan in een meetstand die pas opschuift als iemand de rapporten leest. Zonder datum

@@ -14,7 +14,7 @@ env:
 jobs:
   links:
     name: "Check links in built output"
-    uses: webgrip/workflows/.forgejo/workflows/link-check-static-site.yml@93ff38f11f2da0b33d2a4079fbbfd1b3cfe5399f # v2.9.6
+    uses: webgrip/workflows/.forgejo/workflows/link-check-static-site.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
     with:
       exclude-pattern: '^https://twente\.dev'
       extra-sources: |

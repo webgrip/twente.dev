@@ -17,7 +17,7 @@ env:
 jobs:
   static-analysis:
     name: "Static Analysis"
-    uses: webgrip/workflows/.forgejo/workflows/node-application-static-analysis.yml@93ff38f11f2da0b33d2a4079fbbfd1b3cfe5399f # v2.9.6
+    uses: webgrip/workflows/.forgejo/workflows/node-application-static-analysis.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
     with:
       node-version: "24"
       package-manager: pnpm
@@ -29,7 +29,7 @@ jobs:
 
   tests-and-build:
     name: "Tests & Build"
-    uses: webgrip/workflows/.forgejo/workflows/node-application-tests.yml@93ff38f11f2da0b33d2a4079fbbfd1b3cfe5399f # v2.9.6
+    uses: webgrip/workflows/.forgejo/workflows/node-application-tests.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
     with:
       node-version: "24"
       package-manager: pnpm
@@ -67,11 +67,11 @@ jobs:
 
   lighthouse:
     name: "Lighthouse Budgets"
-    uses: webgrip/workflows/.forgejo/workflows/lighthouse-budgets.yml@93ff38f11f2da0b33d2a4079fbbfd1b3cfe5399f # v2.9.6
+    uses: webgrip/workflows/.forgejo/workflows/lighthouse-budgets.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
 
   accessibility:
     name: "Accessibility (axe-core)"
-    uses: webgrip/workflows/.forgejo/workflows/axe-scan.yml@93ff38f11f2da0b33d2a4079fbbfd1b3cfe5399f # v2.9.6
+    uses: webgrip/workflows/.forgejo/workflows/axe-scan.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
 
   gate:
     needs:

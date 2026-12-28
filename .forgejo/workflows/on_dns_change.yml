@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Cloudflare read-only credentials from OpenBao
-        uses: https://forgejo.webgrip.dev/webgrip/workflows/.forgejo/composite-actions/openbao-read@26b990c6e51762be406efb29b870e05b70bb5a4d # v2.8.0
+        uses: https://forgejo.webgrip.dev/webgrip/workflows/.forgejo/composite-actions/openbao-read@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
         with:
           role: ci-twente-dev
           secrets: |

@@ -1,7 +1,14 @@
-import { defineConfig } from 'eslint/config';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import webgrip from '@webgrip/eslint-config-astro';
 
 export default defineConfig([
+  globalIgnores([
+    '.agents/**',
+    '.claude/rules/**',
+    '.claude/skills/**',
+    '.codex/**',
+    'apm_modules/**',
+  ]),
   ...webgrip,
   {
     files: ['scripts/export-banners.mjs'],

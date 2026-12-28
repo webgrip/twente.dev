@@ -21,6 +21,7 @@ jobs:
     name: "Static Analysis"
     uses: webgrip/workflows/.forgejo/workflows/node-application-static-analysis.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
     with:
+      runs-on: node-ci
       node-version: "24"
       package-manager: pnpm
       run-format-check: true
@@ -33,6 +34,7 @@ jobs:
     name: "Tests & Build"
     uses: webgrip/workflows/.forgejo/workflows/node-application-tests.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
     with:
+      runs-on: node-ci
       node-version: "24"
       package-manager: pnpm
       test-command: pnpm test && REQUIRE_REAL_CONTENT=1 pnpm validate:content && pnpm validate:mail && pnpm validate:mta-sts && pnpm build

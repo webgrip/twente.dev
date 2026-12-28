@@ -1,5 +1,5 @@
 var REG_NONE = NewRegistrar('none');
-var CF = NewDnsProvider('cloudflare');
+var CF = NewDnsProvider('cloudflare', { manage_single_redirects: true });
 
 D(
   'twente.dev',
@@ -10,6 +10,12 @@ D(
   A('staging', '162.255.119.59', CF_PROXY_ON),
   CNAME('www', 'twente.dev.', CF_PROXY_ON),
   CNAME('mta-sts', 'twente.dev.', CF_PROXY_ON),
+  CF_SINGLE_REDIRECT(
+    'www-naar-apex',
+    301,
+    'http.host eq "www.twente.dev"',
+    'concat("https://twente.dev", http.request.uri.path)',
+  ),
 
   MX('@', 1, 'smtp.google.com.'),
   TXT('@', 'v=spf1 include:_spf.google.com ~all'),

@@ -58,7 +58,7 @@ jobs:
         shell: bash
         working-directory: ops/dns
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           dnscontrol preview --creds creds.json --expect-no-changes > preview.raw 2>&1
           rc=$?
           sed 's/\x1b\[[0-9;]*m//g' preview.raw > preview.txt

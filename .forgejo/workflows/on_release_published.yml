@@ -39,7 +39,7 @@ jobs:
     name: "Deploy Staging"
     needs:
       - release-channel
-    uses: webgrip/workflows/.forgejo/workflows/cloudflare-deploy.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
+    uses: webgrip/workflows/.forgejo/workflows/cloudflare-deploy.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
     with:
       enabled: ${{ needs.release-channel.outputs.channel == 'prerelease' }}
       environment: production
@@ -57,7 +57,7 @@ jobs:
     name: "Deploy Production"
     needs:
       - release-channel
-    uses: webgrip/workflows/.forgejo/workflows/cloudflare-deploy.yml@7cc2dd103276728ac44980af949cc0f4d22c094c # v4.5.2
+    uses: webgrip/workflows/.forgejo/workflows/cloudflare-deploy.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
     with:
       enabled: ${{ needs.release-channel.outputs.channel == 'stable' }}
       environment: production

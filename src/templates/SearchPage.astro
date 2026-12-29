@@ -79,14 +79,23 @@ const otherSearch = otherLocales(locale).map((target) => ({
 
   #pagefind-search {
     --pf-text: var(--fg);
+    --pf-text-secondary: var(--fg-muted);
+    --pf-text-muted: var(--fg-muted);
+    --pf-mark: var(--fg);
     --pf-background: var(--bg-raised);
+    --pf-hover: var(--bg-subtle);
     --pf-border: var(--border);
+    --pf-border-focus: var(--border-strong);
+    --pf-skeleton: var(--bg-subtle);
+    --pf-skeleton-shine: var(--bg-raised);
+    --pf-outline-focus: var(--focus-ring);
     --pf-border-radius: var(--radius-md);
     --pf-input-height: 2.75rem;
     --pf-input-font-size: var(--text-base);
     --pf-result-title-font-size: var(--text-base);
     --pf-result-excerpt-font-size: var(--text-sm);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
     max-width: var(--width-prose);
     min-height: 24rem;

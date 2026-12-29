@@ -33,3 +33,6 @@
 
 /en/rss.xml
   Cache-Control: public, max-age=3600
+
+https://staging.twente.dev/*
+  X-Robots-Tag: noindex

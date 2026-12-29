@@ -4,7 +4,7 @@
 - **Deciders**: Ryan Grippeling
 - **Date**: 2026-09-17
 - **Tags**: Delivery::Release, Delivery::Environments, Security::Access, Operations
-- **Version**: 1.4.0
+- **Version**: 1.5.0
 
 ---
 
@@ -173,6 +173,13 @@ org-level Forgejo secret, the Access client secret lives in OpenBao and the clou
   linear ancestor of `development`. What a merge commit provided, a one-line-per-promotion reading
   of `git log --first-parent main`, the stable tags and release pages already provide more
   precisely.
+- **Amendments**: 2026-12-29, v1.5.0: staging is public. Driver 3 and the Access application above
+  are dropped: the login was never applied, `staging.twente.dev` has answered without one since
+  2026-09-05, and it holds nothing that twente.dev does not show. What a public copy does need is to
+  stay out of search engines, so `public/_headers` sends `X-Robots-Tag: noindex` on that hostname.
+  The build stays the same for both environments, because the rule names the host.
+  [homelab ADR-0088](https://forgejo.webgrip.dev/webgrip/homelab-cluster/src/branch/main/docs/techdocs/docs/adr/adr-0088-one-branch-every-merge-releases-and-environments-promote-the-artifact.md)
+  makes this the rule for every site.
 
 ---
 
@@ -185,3 +192,4 @@ org-level Forgejo secret, the Access client secret lives in OpenBao and the clou
 | 1.2.0   | 2026-09-17 | Ryan Grippeling | `changelog: false`: no release commit-back, so a promotion needs no back-merge |
 | 1.3.0   | 2026-09-17 | Ryan Grippeling | Correction: the merge commit keeps the tag unreachable; CI back-merges instead |
 | 1.4.0   | 2026-09-17 | Ryan Grippeling | Promotion is a fast-forward; the back-merge job drops to a hotfix safety net   |
+| 1.5.0   | 2026-12-29 | Ryan Grippeling | Staging is public and sends noindex; the Access login is dropped               |

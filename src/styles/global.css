@@ -26,6 +26,46 @@
     U+A720-A7FF;
 }
 
+@font-face {
+  font-family: 'Inter Fallback Arial';
+  font-weight: 100 599;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 106.24%;
+  ascent-override: 91.18%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback Arial';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 102.47%;
+  ascent-override: 94.54%;
+  descent-override: 23.54%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback DejaVu';
+  font-weight: 100 599;
+  src: local('DejaVu Sans');
+  size-adjust: 93.47%;
+  ascent-override: 103.64%;
+  descent-override: 25.81%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback DejaVu';
+  font-weight: 600 900;
+  src: local('DejaVu Sans Bold');
+  size-adjust: 85.37%;
+  ascent-override: 113.47%;
+  descent-override: 28.25%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {

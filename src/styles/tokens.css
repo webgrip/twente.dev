@@ -8,7 +8,8 @@
   --signal-red-light: #ea6250;
 
   --font-sans:
-    'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    'Inter Variable', 'Inter Fallback Arial', 'Inter Fallback DejaVu', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8rem);

@@ -21,7 +21,15 @@ const version = import.meta.env.PROD ? 'prod' : 'dev';
   const cfg = document.getElementById('rum-config');
   const endpoint = cfg?.dataset.endpoint;
   const appName = cfg?.dataset.app ?? '';
-  const ignoreBeaconRejection = (): void => {};
+  const ignoreLostMeasurement = (): void => {};
+  const postWithoutCredentials = (url: string, body: string): Promise<Response> =>
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      credentials: 'omit',
+      keepalive: true,
+    });
 
   if (endpoint && location.hostname === appName) {
     const app = { name: appName, version: cfg?.dataset.version ?? '' };
@@ -33,11 +41,7 @@ const version = import.meta.env.PROD ? 'prod' : 'dev';
           { type: 'web-vitals', values: { [metric.name.toLowerCase()]: metric.value } },
         ],
       });
-      try {
-        navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' }));
-      } catch {
-        ignoreBeaconRejection();
-      }
+      postWithoutCredentials(endpoint, body).catch(ignoreLostMeasurement);
     };
 
     const start = () => {

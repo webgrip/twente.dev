@@ -137,6 +137,11 @@ using Counterscale's server module.**
 - 2026-09-04 — retention consequence corrected on the same day it was written. It claimed
   the ninety-day export did not exist; Counterscale ships an R2 rollup bucket and a nightly
   cron that already does it. The claim was wrong when made, not overtaken by events.
+- 2026-12-29 — the blocked RUM beacon was a fault of our own, not proof of a blocker.
+  `sendBeacon` always sends credentials and the collector does not allow them, so Chromium,
+  Firefox and WebKit all refuse it on CORS alone. `Rum.astro` now posts
+  without credentials. The decision stands; driver 1 rests on the audience, no longer on this
+  case.
 - Refines [ADR 0006](0006-privacy-first-analytics.md), which stays Accepted: Cloudflare
   Web Analytics remains the pageview instrument and this covers only the query-string gap.
 - webgrip.nl adopts this decision rather than restating it; its own ADR set links here.

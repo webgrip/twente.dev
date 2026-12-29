@@ -16,7 +16,7 @@ fixes the model. A deploy is the consequence of a release, not of a push.
 | ------------------------ | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Daily work lands         | `main`                                        | `development`                                                                            |
 | Production deploy        | every green push to `main`, plus nightly HEAD | a stable release `vX.Y.Z`, cut on `main` by semantic-release; nightly redeploys that tag |
-| Staging                  | none (branch previews on workers.dev)         | `staging.twente.dev`, behind Cloudflare Access (Authentik), deployed by every `-rc.N`    |
+| Staging                  | none (branch previews on workers.dev)         | `staging.twente.dev`, public with a noindex header, deployed by every `-rc.N`            |
 | Promotion                | none                                          | PR `development → main`, opened when an rc is published, merged as a fast-forward        |
 | Who pushes `main`        | anyone with write                             | `webgrip-ci` (tags en releases) and `ryangr0` (hotfix escape hatch)                      |
 | Who pushes `development` | n/a                                           | `webgrip-ci`, `ryangr0`; agent sessions included, they run as the owner                  |
@@ -37,25 +37,14 @@ released as the next minor.
   v1.1.0). Pushed 2026-09-05 13:30 after the install-tools fix `05e5b2d` and `DNS_PUSH=on`; the
   rc.2 worker answers 200 on `/nl` and `/en` and 404 on a missing page, and the search page ships
   the Pagefind Component UI.
-- Access resources on branch `feat/staging-access` (`b4311de`, rebased on the DNSControl main): open the PR once the token and the
-  two repo secrets exist. Until Access is applied the anonymous edge answers 200, so
-  `on_release_published.yml` probes staging for 200; flip `edge-probe-expect` to `302` in the same
-  change that merges the Access PR.
-- Cloudflare Access: OIDC identity provider pointing at Authentik, a self-hosted application on
-  `staging.twente.dev`, an allow policy for the Authentik login. Lands as a PR that can only apply
-  once the tofu token carries `Access: Apps and Policies: Edit` and
-  `Access: Organizations, Identity Providers, and Groups: Edit`, and once the repo secret
-  `AUTHENTIK_ACCESS_CLIENT_SECRET` exists. Both are human steps, see below.
+- Cloudflare Access in front of staging is dropped (2026-12-29, ADR 0019 v1.5.0): staging is public
+  and sends `X-Robots-Tag: noindex` from `public/_headers`. The branch `feat/staging-access` has no
+  use anymore.
 
 ### webgrip/homelab-cluster
 
-- Authentik blueprint `39-oidc-cloudflare-access.yaml` and the client-secret chain to OpenBao
-  `cloudflare/access-oidc` and the `cloudflare` repo secret `AUTHENTIK_ACCESS_CLIENT_SECRET`:
-  landed as `7108b3e2` (2026-09-05). The redirect URI assumes the Zero Trust team `webgrip`.
-- **Blocker:** Authentik is routed on `envoy-internal` only. Cloudflare Access fetches the token and
-  JWKS endpoints from its edge, so Authentik needs a public hostname (an `envoy-external` route or
-  the tunnel) before this login can work; `AUTHENTIK_URL` on the cloudflare repo is that origin.
-  One-time PIN is the fallback identity provider if exposing Authentik is not wanted.
+- Authentik blueprint `39-oidc-cloudflare-access.yaml` and the client-secret chain behind it landed as
+  `7108b3e2` (2026-09-05) for the dropped Access login.
 - Branch protection through `scripts/forgejo-sync.sh --repo twente.dev --only protect --apply`
   with `PUSH_WHITELIST=webgrip-ci,ryangr0`, run by the owner (needs a repo-admin token).
 
@@ -125,7 +114,7 @@ falende release: `makeConfig` gooit op onbekende opties.
 ## Verification, in order
 
 1. A `fix:` on `development` cuts `v<next>-rc.1`, the release event deploys `staging.twente.dev`,
-   the anonymous edge answers 302 to the Access login, a logged-in browser sees the site.
+   which answers 200 with `X-Robots-Tag: noindex`.
 2. The promotion PR merged to `main` cuts `v<next>`, the release event deploys production, the
    smoke paths answer 200, the 404 path answers 404.
 3. The nightly run redeploys the same stable tag; the live generator meta does not change.
@@ -164,15 +153,10 @@ ooit een `mergestyle`-actie, dan horen deze waarden daarin.
 
 ## Human steps
 
-| Step                                                                               | Why a human                                       |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Extend the `forgejo-ci-tofu` token with the two Access permission groups           | Cloudflare token policies are dashboard-only      |
-| Confirm the Zero Trust team name used in the Authentik redirect URI                | not readable without an Access-scoped token       |
-| Decide how Authentik becomes reachable from the internet, then set `AUTHENTIK_URL` | exposing the identity provider is a security call |
-| Open the PR for `feat/staging-access` in the cloudflare repo                       | sessions hold no token that may open PRs          |
-| Run the `forgejo-sync.sh … --only protect --apply` command for twente.dev          | needs a Forgejo admin token                       |
-| Merge the cloudflare Access PR once the plan is clean                              | first apply of a new resource family              |
-| Set the merge styles on twente.dev (see below)                                     | repo settings are dashboard-only, no token here   |
+| Step                                                                      | Why a human                                     |
+| ------------------------------------------------------------------------- | ----------------------------------------------- |
+| Run the `forgejo-sync.sh … --only protect --apply` command for twente.dev | needs a Forgejo admin token                     |
+| Set the merge styles on twente.dev (see below)                            | repo settings are dashboard-only, no token here |
 
 ## Deferred
 

@@ -34,6 +34,6 @@ on:
 
 jobs:
   agents-check:
-    uses: webgrip/workflows/.forgejo/workflows/agents-check.yml@b2c9bc0081d72ae51ebf136a171f32a991a2f21b # v4.5.3
+    uses: webgrip/workflows/.forgejo/workflows/agents-check.yml@7d779df64208a2db51408f81eed1cfbf10dd4a44 # v4.6.0
     secrets:
       AGENT_INSTRUCTIONS_TOKEN: ${{ secrets.AGENT_INSTRUCTIONS_TOKEN }}
